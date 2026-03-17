@@ -1,23 +1,24 @@
-Privacy Policy for Aurora
+# Privacy Policy for Aurora
 
-**Last Updated: February 2026**
+**Last Updated: March 2026**
 
 Aurora ("we", "our", or "us") is a recipe assistant app. This Privacy Policy explains how we collect, use, and protect your information.
 
 ## Information We Collect
 
 ### Information You Provide
-- Account information (email, name) when you sign in with Google
-- Recipe preferences and dietary restrictions you configure
-- Chat messages you send to Aurora
+- Account information (email, name) when you sign in with Apple or Google
+- Recipe preferences, dietary restrictions, and cuisine preferences you configure
+- Allergy information you provide
+- Chat messages and ingredient queries you send to Aurora
 
 ### Automatically Collected Information
 - App usage data and analytics
 - Device information (OS version, device model)
-- Crash reports and performance data
+- Crash reports and performance data (via Sentry)
 
 ## How We Use Your Information
-- To provide recipe suggestions based on your preferences
+- To provide personalized recipe suggestions based on your preferences
 - To process your in-app purchases and subscriptions
 - To improve our AI recommendations
 - To provide customer support
@@ -25,24 +26,27 @@ Aurora ("we", "our", or "us") is a recipe assistant app. This Privacy Policy exp
 
 ## Third-Party Services
 We use the following third-party services:
-- **Google Sign-In**: For authentication
-- **Google Gemini AI**: To generate recipe suggestions
-- **RevenueCat**: To process subscriptions
+- **Apple Sign-In / Google Sign-In**: For authentication
+- **Google Gemini AI**: To generate recipe suggestions based on your inputs
+- **Supabase**: For secure cloud data storage and authentication
+- **RevenueCat**: To process subscriptions and in-app purchases
+- **Sentry**: For crash reporting and performance monitoring
 - **Expo**: For app infrastructure
 
 Each service has its own privacy policy governing how they handle your data.
 
 ## Data Storage and Security
-- Your data is stored securely on your device
-- Chat history and preferences are stored locally
-- We use industry-standard security measures to protect your information
+- Your account data is stored securely on Supabase (cloud database) with row-level security
+- Authentication tokens are stored securely on your device using encrypted storage
+- Chat history and preferences are synced to your account for cross-device access
+- We use industry-standard encryption and security measures to protect your information
 
 ## Your Rights
 You can:
-- Delete your account and data at any time through the app settings
+- Delete your account and all associated data at any time through Settings > Delete Account
 - Opt out of analytics
-- Request a copy of your data
-- Request deletion of your data
+- Request a copy of your data by contacting us
+- Request deletion of your data by contacting us
 
 ## Children's Privacy
 Aurora is not intended for children under 13. We do not knowingly collect data from children.
@@ -52,41 +56,16 @@ We may update this policy occasionally. We'll notify you of significant changes 
 
 ## Contact Us
 For privacy questions or concerns:
-- Instagram: @your_aurora_instagram
-- Email: your_email@example.com
+- Email: auroraappassistent@gmail.com
 
 ## Data Deletion
-To delete your account and all associated data, go to Settings > Account > Delete Account in the app.
+To delete your account and all associated data, go to Settings > Delete Account in the app. This permanently removes your profile, saved recipes, chat history, and all associated data.
 
+---
 
+# Terms of Service for Aurora
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Terms of Service for Aurora
-
-**Last Updated: February 2026**
+**Last Updated: March 2026**
 
 ## Acceptance of Terms
 By downloading and using Aurora, you agree to these Terms of Service.
@@ -94,12 +73,14 @@ By downloading and using Aurora, you agree to these Terms of Service.
 ## Description of Service
 Aurora is an AI-powered recipe assistant app that helps you discover and create meals. The app offers:
 - AI-generated recipe suggestions
-- Personalized meal recommendations
-- Recipe management and organization
+- Personalized meal recommendations based on your ingredients, dietary needs, and preferences
+- Camera-based ingredient recognition
+- Recipe saving and organization
+- Cooking streaks
 - Premium features through subscription
 
 ## Account and Registration
-- You must sign in with a valid Google account
+- You must sign in with a valid Apple or Google account
 - You are responsible for maintaining account security
 - You must be at least 13 years old to use Aurora
 - One account per user
@@ -107,21 +88,22 @@ Aurora is an AI-powered recipe assistant app that helps you discover and create 
 ## Subscriptions and Payments
 
 ### Free Tier
-- Limited number of recipe generations per day
+- 5 recipe generations total
+- 2 additional generations per day
 - Access to basic features
 
 ### Premium Subscription (Aurora Pro)
-- Unlimited recipe generations
+- 50 recipe generations per day
+- Camera feature for ingredient recognition
 - Available as monthly or yearly subscription
 - Prices shown in the app
 - Auto-renewal unless cancelled 24 hours before renewal
-- Managed through App Store or Google Play
-- Refunds handled according to platform policies
+- Managed through Apple App Store
+- Refunds handled according to Apple's refund policies
 
 ### Cancellation
 You can cancel your subscription anytime through:
-- iOS: App Store > Subscriptions
-- Android: Google Play > Subscriptions
+- iOS: Settings > Apple ID > Subscriptions
 
 ## Acceptable Use
 You agree NOT to:
@@ -166,7 +148,3 @@ Questions about these terms?
 
 ## Governing Law
 These terms are governed by the laws of Norway.
-
-
-
-
