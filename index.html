@@ -1,259 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurora</title>
+  <title>Aurora — Oppskrift Assistent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #07080f;
-      --glow-1:    #0d3d4a;
-      --glow-2:    #0a2e1e;
-      --glow-3:    #1a1040;
-      --text:      #e8eef4;
-      --text-muted:#8fa3b0;
-      --accent:    #5fe3c0;
-      --accent-2:  #a78bfa;
+      --bg: #F5F3EE;
+      --bg-card: #FFFFFF;
+      --sage: #5A7048;
+      --sage-light: #7A9A68;
+      --sage-bg: rgba(90, 112, 72, 0.08);
+      --text: #2D3A24;
+      --text-muted: #6B7A5E;
+      --text-light: #8A9580;
+      --border: rgba(90, 112, 72, 0.1);
+      --radius: 20px;
     }
 
-    html, body {
-      height: 100%;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ── */
+    nav {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--sage), var(--sage-light));
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      position: relative;
+      color: white;
+      font-size: 18px;
     }
 
-    /* ── Aurora glow layers ── */
-    body::before,
-    body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      animation: drift 14s ease-in-out infinite alternate;
-    }
-
-    body::before {
-      width: 700px;
-      height: 400px;
-      background: radial-gradient(ellipse, #1de9b633 0%, transparent 70%);
-      top: -80px;
-      left: -100px;
-      animation-delay: 0s;
-    }
-
-    body::after {
-      width: 600px;
-      height: 350px;
-      background: radial-gradient(ellipse, #7c3aed22 0%, transparent 70%);
-      bottom: -60px;
-      right: -80px;
-      animation-delay: -7s;
-    }
-
-    @keyframes drift {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(40px, 20px) scale(1.06); }
-      100% { transform: translate(-20px, 40px) scale(0.97); }
-    }
-
-    /* ── Third glow (center-top) ── */
-    .aurora-mid {
-      position: fixed;
-      width: 500px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, #0e4d3a28 0%, transparent 70%);
-      filter: blur(90px);
-      top: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      animation: drift 18s ease-in-out infinite alternate;
-      animation-delay: -4s;
-      pointer-events: none;
-    }
-
-    /* ── Card ── */
-    .card {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 64px 56px;
-      max-width: 520px;
-      width: 90%;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 24px;
-      background: rgba(255,255,255,0.025);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow:
-        0 0 0 1px rgba(94,227,192,0.05),
-        0 32px 80px rgba(0,0,0,0.5);
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Icon mark ── */
-    .icon {
-      display: inline-block;
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #0f3d4a, #1a104a);
-      border: 1px solid rgba(94,227,192,0.2);
-      margin-bottom: 32px;
-      position: relative;
-      box-shadow: 0 0 32px rgba(29,233,182,0.12);
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-    }
-
-    .icon::after {
-      content: '';
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
-      background: conic-gradient(
-        from 180deg at 50% 50%,
-        #5fe3c0 0deg,
-        #a78bfa 120deg,
-        #5fe3c0 360deg
-      );
-      opacity: 0.85;
-      filter: blur(3px);
-      animation: spin 8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* ── Heading ── */
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3rem, 8vw, 4.5rem);
-      font-weight: 300;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #d4f5ee 0%, #a5f3dc 40%, #c4b5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-      margin-bottom: 28px;
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-    }
-
-    /* ── Divider ── */
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      margin: 0 auto 28px;
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-    }
-
-    /* ── Description ── */
-    p {
-      font-size: 0.97rem;
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--text-muted);
-      max-width: 380px;
-      margin: 0 auto 40px;
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
-    }
-
-    p strong {
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
       color: var(--text);
-      font-weight: 400;
     }
 
-    /* ── Privacy link ── */
-    .privacy-link {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--sage);
+      color: white;
       text-decoration: none;
-      padding: 10px 24px;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 100px;
-      transition: color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.2s;
-      animation: fadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .privacy-link:hover {
-      color: var(--accent);
-      border-color: rgba(94,227,192,0.3);
-      box-shadow: 0 0 20px rgba(94,227,192,0.1);
+    .nav-btn:hover {
+      background: var(--sage-light);
       transform: translateY(-1px);
     }
 
-    .privacy-link svg {
-      width: 13px;
-      height: 13px;
-      opacity: 0.6;
-      flex-shrink: 0;
+    /* ── Hero ── */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: var(--sage-bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--sage);
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage-light);
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--sage);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--sage);
+      color: white;
+      text-decoration: none;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(90, 112, 72, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(90, 112, 72, 0.25);
+    }
+
+    .btn-primary svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: transparent;
+      color: var(--sage);
+      text-decoration: none;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sage);
+      background: var(--sage-bg);
+    }
+
+    /* ── Features ── */
+    .features {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 8px 32px rgba(90, 112, 72, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--sage-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Legal / Footer ── */
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--sage);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .hero { padding: 40px 20px 60px; }
+      .features { padding: 0 20px 60px; }
+      footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 20px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="aurora-mid" aria-hidden="true"></div>
-
-  <main class="card" role="main">
-    <div class="icon" aria-hidden="true"></div>
-
-    <h1>Aurora</h1>
-
-    <div class="divider" aria-hidden="true"></div>
-
-    <p>
-      <strong>Aurora</strong> is a mobile application for iOS, designed with
-      simplicity and security in mind. Sign in effortlessly using
-      <strong>Google OAuth</strong> — your account is protected by
-      Google's trusted authentication, so you never need to create or
-      remember a separate password.
-    </p>
-
-    <a href="privacy.md" class="privacy-link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-      Privacy Policy
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="nav-icon">A</div>
+      <span class="nav-name">Aurora</span>
     </a>
-  </main>
+    <a href="https://apps.apple.com/app/id6760717960" class="nav-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Last ned
+    </a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">AI-drevet oppskriftsassistent</div>
+    <h1>Smarte oppskrifter,<br><span>skreddersydd for deg</span></h1>
+    <p class="hero-desc">
+      Aurora bruker AI til å lage personlige oppskrifter basert på dine preferanser, allergier og ingredienser. Ta bilde av ingrediensene dine, og få oppskrifter på sekunder.
+    </p>
+    <div class="hero-actions">
+      <a href="https://apps.apple.com/app/id6760717960" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Last ned fra App Store
+      </a>
+      <a href="#features" class="btn-outline">Les mer</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="feature-card">
+      <div class="feature-icon">📸</div>
+      <h3>Skann ingredienser</h3>
+      <p>Ta bilde av ingrediensene du har, og Aurora foreslår oppskrifter du kan lage med det du har tilgjengelig.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>AI-tilpasset</h3>
+      <p>Oppskriftene tilpasses dine kostpreferanser, allergier og favorittkjøkken automatisk.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🍳</div>
+      <h3>Steg-for-steg</h3>
+      <p>Kokkemodus med timer, trinnvise instruksjoner og interaktiv veiledning gjennom hele oppskriften.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-copy">&copy; 2026 Aurora. Alle rettigheter reservert.</span>
+    <div class="footer-links">
+      <a href="privacy.md">Personvern</a>
+      <a href="terms.md">Vilkår</a>
+      <a href="mailto:support@aurora-app.no">Kontakt</a>
+    </div>
+  </footer>
 
 </body>
 </html>
